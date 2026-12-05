@@ -1,5 +1,5 @@
 {% set name = "apache-flink" %}
-{% set version = "2.1.0" %}
+{% set version = "2.3.1" %}
 
 package:
   name: {{ name }}
@@ -7,12 +7,12 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name | replace('-', '_') }}-{{ version }}.tar.gz
-  sha256: 7a69e0c8c4a7ed3e9272c7a289bc58dcb555d504594fd947a4fca46186a0421b
+  sha256: 157d4caa78900cd6a55030132534d69ef75979042a16d4478154deb6253c46ad
 
 build:
   skip: true  # [py<37 or py>311 or win]
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
-  number: 1
+  number: 0
 
 requirements:
   build:
